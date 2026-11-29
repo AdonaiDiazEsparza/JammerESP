@@ -3,6 +3,7 @@
 #include "Global/app_adder_functions.h"
 #include "Global/hardwarelib.h"
 #include "App/menus.h"
+#include "icons/icons.h"
 
 
 typedef struct {

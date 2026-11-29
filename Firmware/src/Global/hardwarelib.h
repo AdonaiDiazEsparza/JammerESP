@@ -8,11 +8,11 @@
 #include <Adafruit_SSD1306.h>
 #include <Button2.h>
 
-// #define SDA_PIN 5
-// #define SCL_PIN 4
+#define SDA_PIN 5
+#define SCL_PIN 4
 
-#define SDA_PIN 4
-#define SCL_PIN 5
+// #define SDA_PIN 4
+//#define SCL_PIN 5
 
 
 #define SCREEN_ADDRESS 0x3C

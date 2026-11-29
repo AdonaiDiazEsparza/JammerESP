@@ -14,6 +14,7 @@
 // NO poner #pragma once ni include guard: este archivo se incluye varias
 // veces a proposito (patron X-macro).
 
+ADD_APP(start_app)
 ADD_APP(main_menu)
 ADD_APP(jammer_menu)
 ADD_APP(jammer_attacker)
