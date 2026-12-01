@@ -7,25 +7,38 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
 #include <Button2.h>
+#include "settings.h"
 
-#define SDA_PIN 5
-#define SCL_PIN 4
-
-// #define SDA_PIN 4
-//#define SCL_PIN 5
-
+// I2C OLED pins
+#define SDA_PIN 4
+#define SCL_PIN 5
 
 #define SCREEN_ADDRESS 0x3C
+#define SCREEN_WIDTH   128
+#define SCREEN_HEIGHT  64
+#define OLED_RESET     -1
 
-#define SCREEN_WIDTH 128
-#define SCREEN_HEIGHT 64
-
-#define OLED_RESET -1
-
+// Navigation buttons
 #define PIN_BTN_UP    32
 #define PIN_BTN_DOWN  25
 #define PIN_BTN_LEFT  33
 #define PIN_BTN_RIGHT 15
+
+// HSPI bus (Radio 1)
+#define HSPI_SCK_PIN  14
+#define HSPI_MISO_PIN 12
+#define HSPI_MOSI_PIN 13
+#define HSPI_CE_PIN   26
+#define HSPI_CSN_PIN  27
+
+// VSPI bus (Radio 2)
+#define VSPI_SCK_PIN  18
+#define VSPI_MISO_PIN 19
+#define VSPI_MOSI_PIN 23
+#define VSPI_CE_PIN   22
+#define VSPI_CSN_PIN  21
+
+#define RF24_SPI_SPEED_HZ 10000000
 
 extern Adafruit_SSD1306 display;
 extern Button2 btn_up;
@@ -36,5 +49,44 @@ extern Button2 btn_right;
 extern RF24 radio;
 extern RF24 radio1;
 
+extern bool display_ok;
+extern bool radio_hspi_ok;
+extern bool radio_vspi_ok;
+extern bool radio_hspi_plus;
+extern bool radio_vspi_plus;
+
+typedef struct {
+    bool hspi_connected;
+    bool vspi_connected;
+    bool hspi_plus;
+    bool vspi_plus;
+    uint8_t packets_sent;
+    uint8_t packets_received;
+    uint8_t channel;
+} rf_loopback_result_t;
+
+typedef enum : uint8_t {
+    NRF_PING_NOT_RUN = 0,
+    NRF_PING_MISSING_RADIO,
+    NRF_PING_NO_ACK,
+    NRF_PING_NO_PAYLOAD,
+    NRF_PING_BAD_PAYLOAD,
+    NRF_PING_OK
+} nrf_ping_status_t;
+
+typedef struct {
+    nrf_ping_status_t status;
+    bool acked;
+    bool received;
+    bool ok;
+    uint16_t sequence;
+} nrf_ping_result_t;
 
 void initHardware(void);
+void radiosPowerDown(void);
+void clearButtonHandlers(void);
+void pollButtons(void);
+void setDisplayContrast(uint8_t contrast);
+rf_loopback_result_t runRfLoopbackTest(uint8_t num_packets, uint8_t channel);
+nrf_ping_result_t runNrfLabPing(void);
+const char* nrfPingLabel(nrf_ping_status_t status);

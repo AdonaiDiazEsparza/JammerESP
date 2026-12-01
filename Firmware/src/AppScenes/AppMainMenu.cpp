@@ -1,65 +1,68 @@
 #include "../App.h"
 
-
-/*
-* This is the cpp file that contain all the first main menu
-* by the moment, it is set as the first view of the app
-*
-* It is used to navigate through the apps and to show the main menu
-*/
-
-const char* items[] = {
+static const char* main_menu_items[] = {
+    "Spectrum 2.4G",
+    "WiFi Scanner",
+    "BLE Scanner",
+    "Radio Test",
     "Jammer",
     "BlueSpoof",
     "Deauther",
+    "Animacion",
     "Settings",
     "Credits"
 };
 
-void main_menu_callback(void* context, uint32_t index) {
+static const uint16_t main_menu_count = sizeof(main_menu_items) / sizeof(main_menu_items[0]);
 
+static void main_menu_callback(void* context, uint32_t index) {
     app_context_t* app_context = (app_context_t*)context;
-    AppManager_t* app_manager = (AppManager_t*)app_context->app_manager;
+    AppManager_t* app_manager = app_context->app_manager;
 
-    Serial.println("Opcion apretada: "+index);
-
-    switch(index) {
+    switch (index) {
         case 0:
-            Serial.println("Jammer");
-            // app_manager->go_to_app(app_jammer_menu_id);
-
+            app_manager->go_to_app(app_spectrum_analyzer_id);
             break;
-
         case 1:
-            Serial.println("Bluetooth Spoofing");
-            // app_manager->go_to_app(app_bluetooth_spoofing_id);
-
+            app_manager->go_to_app(app_wifi_scanner_id);
             break;
-
         case 2:
-            Serial.println("Deauther");
-            // app_manager->go_to_app(app_deauther_id);
-
+            app_manager->go_to_app(app_ble_scanner_id);
             break;
-
         case 3:
-            Serial.println("Credits");
-            // app_manager->go_to_app(app_credits_id);
-
+            app_manager->go_to_app(app_test_radios_id);
+            break;
+        case 4:
+            app_manager->go_to_app(app_jammer_menu_id);
+            break;
+        case 5:
+            app_manager->go_to_app(app_bluetooth_spoofing_id);
+            break;
+        case 6:
+            app_manager->go_to_app(app_deauther_id);
+            break;
+        case 7:
+            app_manager->go_to_app(app_anim_picker_id);
+            break;
+        case 8:
+            app_manager->go_to_app(app_settings_id);
+            break;
+        case 9:
+            app_manager->go_to_app(app_credits_id);
             break;
     }
 }
 
+static void main_menu_callback_back(void* context) {
+    app_context_t* app_context = (app_context_t*)context;
+    app_context->app_manager->go_to_app(app_start_app_id);
+}
 
 void app_main_menu_init(void* context) {
     app_context_t* app_context = (app_context_t*)context;
-
+    radiosPowerDown();
     app_context->menus->setButtons(&btn_up, &btn_down, &btn_left, &btn_right);
-
-    app_context->menus->setItems(items, 5, main_menu_callback, NULL, context);
-
-    app_context->menus->showMenu();
-    
+    app_context->menus->setItems(main_menu_items, main_menu_count, main_menu_callback, main_menu_callback_back, context);
 }
 
 void app_main_menu_run(void* context) {
@@ -73,6 +76,7 @@ void app_main_menu_deinit(void* context) {
 }
 
 bool app_main_menu_event(void* context, uint32_t event) {
+    (void)context;
     (void)event;
     return false;
 }
