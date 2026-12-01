@@ -259,9 +259,12 @@ static void draw_radio_test_screen(void) {
 }
 
 static void test_radios_button_handler(Button2& btn) {
-    if (btn.getID() == BUTTON_LEFT && test_radios_app_manager) {
+    if (btn.getID() == BUTTON_LEFT && test_radios_app_manager) 
+    {
         test_radios_app_manager->go_to_app(app_main_menu_id);
-    } else if (btn.getID() == BUTTON_RIGHT) {
+    } 
+    else if (btn.getID() == BUTTON_RIGHT) 
+    {
         test_radios_run_loopback = true;
     }
 }

@@ -276,6 +276,17 @@ nrf_ping_result_t runNrfLabPing(void) {
 }
 
 
+// Check Radio connection
+bool checkRadioConnection(void)
+{
+    
+    if(radio.isChipConnected() && radio1.isChipConnected())
+    {
+        return true;
+    }
+
+    return false;
+}
 
 
 // Init the hardware

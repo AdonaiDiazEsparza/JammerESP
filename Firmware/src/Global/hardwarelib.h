@@ -81,10 +81,26 @@ typedef struct {
     uint16_t sequence;
 } nrf_ping_result_t;
 
+// Init the hardware
 void initHardware(void);
+
+// Set radios Dwon
 void radiosPowerDown(void);
+
+// Clear button Handlers
 void clearButtonHandlers(void);
+
+// Set the pollButtons
 void pollButtons(void);
+
+// Check if the radios are connected
+bool checkRadioConnection(void);
+
+
+
+// Hardware functions for jammer esp 
 rf_loopback_result_t runRfLoopbackTest(uint8_t num_packets, uint8_t channel);
 nrf_ping_result_t runNrfLabPing(void);
+
+// Return Status for PingPong
 const char* nrfPingLabel(nrf_ping_status_t status);
