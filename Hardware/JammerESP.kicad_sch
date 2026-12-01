@@ -4161,7 +4161,7 @@
 		(row_heights 2.54 2.54)
 		(uuid "16fd2769-31e3-44a7-9c8d-bf586ad47599")
 		(cells
-			(table_cell "SCL = 4"
+			(table_cell "SCL = 5"
 				(exclude_from_sim no)
 				(at 144.78 48.26 0)
 				(size 21.59 2.54)
@@ -4178,7 +4178,7 @@
 				)
 				(uuid "b7e657a6-a8f7-4fe6-82c5-819c0e4f8d0a")
 			)
-			(table_cell "SDA = 5"
+			(table_cell "SDA = 4"
 				(exclude_from_sim no)
 				(at 144.78 50.8 0)
 				(size 21.59 2.54)
@@ -4477,7 +4477,7 @@
 		(uuid "6531ae10-e05a-44f4-99aa-2e332e7723eb")
 	)
 	(label "SDA"
-		(at 123.19 53.34 0)
+		(at 123.19 60.96 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4497,7 +4497,7 @@
 		(uuid "66e06178-640c-43dd-b4f3-149bf75b44bd")
 	)
 	(label "SCL"
-		(at 123.19 60.96 0)
+		(at 123.19 53.34 0)
 		(effects
 			(font
 				(size 1.27 1.27)
