@@ -221,9 +221,9 @@ static void draw_radio_test_screen(void) {
     display.println("--- RADIO TEST ---");
 
     display.setCursor(2, 11);
-    display.printf("HSPI: %s", radio_hspi_ok ? (radio_hspi_plus ? "OK (+)" : "OK") : "FAIL");
+    display.printf("HSPI: %s", radio_hspi_ok ? "OK" : "FAIL");
     display.setCursor(2, 21);
-    display.printf("VSPI: %s", radio_vspi_ok ? (radio_vspi_plus ? "OK (+)" : "OK") : "FAIL");
+    display.printf("VSPI: %s", radio_vspi_ok ? "OK" : "FAIL");
 
     display.setCursor(2, 31);
     if (has_loopback_res) {
@@ -282,11 +282,6 @@ void app_test_radios_init(void* context) {
     clearButtonHandlers();
     btn_left.setReleasedHandler(test_radios_button_handler);
     btn_right.setReleasedHandler(test_radios_button_handler);
-
-    radio_hspi_ok = radio.isChipConnected();
-    radio_vspi_ok = radio1.isChipConnected();
-    radio_hspi_plus = radio_hspi_ok ? radio.isPVariant() : false;
-    radio_vspi_plus = radio_vspi_ok ? radio1.isPVariant() : false;
 
     draw_radio_test_screen();
 }

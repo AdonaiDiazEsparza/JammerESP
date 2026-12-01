@@ -83,7 +83,6 @@ static void settings_button_handler(Button2& btn) {
         switch (settings_selected) {
             case 0:
                 device_settings.oled_contrast = (device_settings.oled_contrast + 1) % 3;
-                setDisplayContrast(settingsContrastByte(device_settings.oled_contrast));
                 break;
             case 1:
                 device_settings.rf_pa_level = (device_settings.rf_pa_level + 1) % 4;
@@ -102,7 +101,6 @@ static void settings_button_handler(Button2& btn) {
                 break;
             case 5:
                 settingsReset();
-                setDisplayContrast(settingsContrastByte(device_settings.oled_contrast));
                 draw_settings_screen();
                 return;
         }

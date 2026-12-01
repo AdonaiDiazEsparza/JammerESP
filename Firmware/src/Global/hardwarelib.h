@@ -50,16 +50,15 @@ extern RF24 radio;
 extern RF24 radio1;
 
 extern bool display_ok;
+
+// Check if the radios are connected
 extern bool radio_hspi_ok;
 extern bool radio_vspi_ok;
-extern bool radio_hspi_plus;
-extern bool radio_vspi_plus;
 
 typedef struct {
     bool hspi_connected;
     bool vspi_connected;
-    bool hspi_plus;
-    bool vspi_plus;
+
     uint8_t packets_sent;
     uint8_t packets_received;
     uint8_t channel;
@@ -86,7 +85,6 @@ void initHardware(void);
 void radiosPowerDown(void);
 void clearButtonHandlers(void);
 void pollButtons(void);
-void setDisplayContrast(uint8_t contrast);
 rf_loopback_result_t runRfLoopbackTest(uint8_t num_packets, uint8_t channel);
 nrf_ping_result_t runNrfLabPing(void);
 const char* nrfPingLabel(nrf_ping_status_t status);

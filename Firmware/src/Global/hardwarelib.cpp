@@ -15,10 +15,9 @@ Button2 btn_left(PIN_BTN_LEFT);
 Button2 btn_right(PIN_BTN_RIGHT);
 
 bool display_ok = false;
-bool radio_hspi_ok = false;
-bool radio_vspi_ok = false;
-bool radio_hspi_plus = false;
-bool radio_vspi_plus = false;
+
+bool radio_hspi_ok = false; // Check if it is connected
+bool radio_vspi_ok = false; // Check if it is connected
 
 static void initVSPI(void) {
     sp = new SPIClass(VSPI);
@@ -26,7 +25,7 @@ static void initVSPI(void) {
 
     if (radio1.begin(sp)) {
         radio_vspi_ok = true;
-        radio_vspi_plus = radio1.isPVariant();
+
         radio1.stopConstCarrier();
         radio1.stopListening();
         radio1.setAutoAck(false);
@@ -34,10 +33,10 @@ static void initVSPI(void) {
         radio1.setDataRate(RF24_2MBPS);
         radio1.setCRCLength(RF24_CRC_DISABLED);
         radio1.powerDown();
-        Serial.printf("VSPI NRF24 OK (P-variant: %s)\n", radio_vspi_plus ? "yes" : "no");
+
+        radio_vspi_ok = true;
+        
     } else {
-        radio_vspi_ok = false;
-        radio_vspi_plus = false;
         Serial.println("VSPI NRF24 init failed");
     }
 }
@@ -47,8 +46,7 @@ static void initHSPI(void) {
     hp->begin(HSPI_SCK_PIN, HSPI_MISO_PIN, HSPI_MOSI_PIN, HSPI_CSN_PIN);
 
     if (radio.begin(hp)) {
-        radio_hspi_ok = true;
-        radio_hspi_plus = radio.isPVariant();
+
         radio.stopConstCarrier();
         radio.stopListening();
         radio.setAutoAck(false);
@@ -56,27 +54,29 @@ static void initHSPI(void) {
         radio.setDataRate(RF24_2MBPS);
         radio.setCRCLength(RF24_CRC_DISABLED);
         radio.powerDown();
-        Serial.printf("HSPI NRF24 OK (P-variant: %s)\n", radio_hspi_plus ? "yes" : "no");
+
+        radio_hspi_ok = true;
+
     } else {
-        radio_hspi_ok = false;
-        radio_hspi_plus = false;
         Serial.println("HSPI NRF24 init failed");
     }
 }
 
+// Power down the radios
 void radiosPowerDown(void) {
     if (radio_hspi_ok) {
         radio.stopConstCarrier();
         radio.stopListening();
         radio.powerDown();
     }
-    if (radio_vspi_ok) {
+    if (radio_vvspi_ok) {
         radio1.stopConstCarrier();
         radio1.stopListening();
         radio1.powerDown();
     }
 }
 
+// Clear the button handlers
 void clearButtonHandlers(void) {
     btn_up.setReleasedHandler(nullptr);
     btn_down.setReleasedHandler(nullptr);
@@ -84,6 +84,7 @@ void clearButtonHandlers(void) {
     btn_right.setReleasedHandler(nullptr);
 }
 
+// Poll the buttons
 void pollButtons(void) {
     btn_up.loop();
     btn_down.loop();
@@ -91,13 +92,8 @@ void pollButtons(void) {
     btn_right.loop();
 }
 
-void setDisplayContrast(uint8_t contrast) {
-    if (!display_ok) {
-        return;
-    }
-    display.ssd1306_command(SSD1306_SETCONTRAST);
-    display.ssd1306_command(contrast);
-}
+
+
 
 rf_loopback_result_t runRfLoopbackTest(uint8_t num_packets, uint8_t channel) {
     rf_loopback_result_t res = {};
@@ -105,13 +101,6 @@ rf_loopback_result_t runRfLoopbackTest(uint8_t num_packets, uint8_t channel) {
 
     res.hspi_connected = radio.isChipConnected();
     res.vspi_connected = radio1.isChipConnected();
-    res.hspi_plus = res.hspi_connected ? radio.isPVariant() : false;
-    res.vspi_plus = res.vspi_connected ? radio1.isPVariant() : false;
-
-    radio_hspi_ok = res.hspi_connected;
-    radio_vspi_ok = res.vspi_connected;
-    radio_hspi_plus = res.hspi_plus;
-    radio_vspi_plus = res.vspi_plus;
 
     if (!res.hspi_connected || !res.vspi_connected || num_packets == 0) {
         radiosPowerDown();
@@ -176,6 +165,10 @@ rf_loopback_result_t runRfLoopbackTest(uint8_t num_packets, uint8_t channel) {
     return res;
 }
 
+
+
+
+
 // ESB lab ping: HSPI (radio) TX -> VSPI (radio1) RX on a shared pipe.
 // Portado del nrf_lab_ping() de d3vk0Jammer, reutilizando las radios ya
 // inicializadas por initHardware() en lugar de crear instancias nuevas.
@@ -193,6 +186,10 @@ const char* nrfPingLabel(nrf_ping_status_t status) {
     }
     return "desconocido";
 }
+
+
+
+
 
 nrf_ping_result_t runNrfLabPing(void) {
     nrf_ping_result_t res = {};
@@ -278,39 +275,21 @@ nrf_ping_result_t runNrfLabPing(void) {
     return res;
 }
 
+
+
+
+// Init the hardware
 void initHardware(void) {
     Serial.begin(115200);
     settingsLoad();
 
     Wire.begin(SDA_PIN, SCL_PIN);
 
-    uint8_t screen_addr = SCREEN_ADDRESS;
-    for (uint8_t address = 1; address < 127; address++) {
-        Wire.beginTransmission(address);
-        if (Wire.endTransmission() == 0) {
-            Serial.printf("I2C device found at 0x%02X\n", address);
-            if (address == 0x3C || address == 0x3D) {
-                screen_addr = address;
-            }
-        }
-    }
 
-    display_ok = false;
-    for (uint8_t attempt = 0; attempt < 3; attempt++) {
-        if (display.begin(SSD1306_SWITCHCAPVCC, screen_addr, false, false)) {
-            display_ok = true;
-            break;
-        }
-        Serial.printf("OLED init failed (attempt %u/3)\n", attempt + 1);
-        delay(250);
-    }
-
-    if (display_ok) {
-        setDisplayContrast(settingsContrastByte(device_settings.oled_contrast));
-        display.clearDisplay();
-        display.display();
-    } else {
-        Serial.println("Continuing in headless Serial CLI mode");
+    while(!display.begin(SSD1306_SWITCHCAPVCC, SCREEN_ADDRESS))
+    {
+        Serial.println("Oled doesnt init");
+        delay(500);
     }
 
     btn_up.setID(BUTTON_UP);
