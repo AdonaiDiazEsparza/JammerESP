@@ -16,27 +16,27 @@ static bool s_jam = false;
 static bool s_seeded = false;
 static NrfJamStatus s_status = {};
 
-static bool configure_jam(RF24& r, rf24_pa_dbm_e pa) {
-    r.setAutoAck(false);
-    r.stopListening();
-    r.setRetries(0, 0);
-    r.setPALevel(pa, true);
-    r.setDataRate(RF24_2MBPS);
-    r.setCRCLength(RF24_CRC_DISABLED);
-    return r.isChipConnected();
+static bool configure_jam(RF24& radioModule, rf24_pa_dbm_e pa) {
+    radioModule.setAutoAck(false);
+    radioModule.stopListening();
+    radioModule.setRetries(0, 0);
+    radioModule.setPALevel(pa, true);
+    radioModule.setDataRate(RF24_2MBPS);
+    radioModule.setCRCLength(RF24_CRC_DISABLED);
+    return radioModule.isChipConnected();
 }
 
 // Deja la radio como la espera runNrfLabPing() al salir del jammer.
-static void restore_lab(RF24& r) {
-    r.powerUp();
-    r.stopListening();
-    r.setAutoAck(true);
-    r.setRetries(5, 15);
-    r.setPALevel(RF24_PA_MAX, true);
-    r.setDataRate(RF24_1MBPS);
-    r.setCRCLength(RF24_CRC_16);
-    r.setChannel(NRF_JAM_LAB_CH);
-    r.setPayloadSize(4);
+static void restore_lab(RF24& radioModule) {
+    radio.powerUp();
+    radioModule.stopListening();
+    radioModule.setAutoAck(true);
+    radioModule.setRetries(5, 15);
+    radioModule.setPALevel(RF24_PA_MAX, true);
+    radioModule.setDataRate(RF24_1MBPS);
+    radioModule.setCRCLength(RF24_CRC_16);
+    radioModule.setChannel(NRF_JAM_LAB_CH);
+    radioModule.setPayloadSize(4);
 }
 
 void nrf_jam_probe(void) {
