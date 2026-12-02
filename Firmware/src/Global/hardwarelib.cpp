@@ -14,8 +14,6 @@ Button2 btn_down(PIN_BTN_DOWN);
 Button2 btn_left(PIN_BTN_LEFT);
 Button2 btn_right(PIN_BTN_RIGHT);
 
-bool display_ok = false;
-
 bool radio_hspi_ok = false; // Check if it is connected
 bool radio_vspi_ok = false; // Check if it is connected
 
@@ -69,7 +67,7 @@ void radiosPowerDown(void) {
         radio.stopListening();
         radio.powerDown();
     }
-    if (radio_vvspi_ok) {
+    if (radio_vspi_ok) {
         radio1.stopConstCarrier();
         radio1.stopListening();
         radio1.powerDown();

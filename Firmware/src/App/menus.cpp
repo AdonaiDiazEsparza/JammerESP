@@ -120,7 +120,7 @@ void Menus_t::showMenu(void)
 
 void Menus_t::clearMenu(void)
 {
-    if (this->display_oled == nullptr || !display_ok) {
+    if (this->display_oled == nullptr) {
         return;
     }
 
@@ -130,7 +130,7 @@ void Menus_t::clearMenu(void)
 
 void Menus_t::drawMenu(void)
 {
-    if (this->display_oled == nullptr || !display_ok) {
+    if (this->display_oled == nullptr) {
         return;
     }
 

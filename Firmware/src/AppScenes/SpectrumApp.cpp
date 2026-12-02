@@ -686,9 +686,7 @@ void app_spectrum_analyzer_run(void* context) {
 
     if (spectrum_view == SPECTRUM_VIEW_PEK) {
         delay(12);
-        if (display_ok) {
-            render_minino_pek_view();
-        }
+        render_minino_pek_view();
         return;
     }
 
@@ -791,9 +789,7 @@ void app_spectrum_analyzer_run(void* context) {
         max_ch = (uint8_t)(pek_channel_to_freq_mhz(pek_latched_ch) - 2400U);
     }
 
-    if (display_ok) {
-        render_spectrum_bars_view(max_ch);
-    }
+    render_spectrum_bars_view(max_ch);
 }
 
 void app_spectrum_analyzer_deinit(void* context) {
@@ -803,10 +799,8 @@ void app_spectrum_analyzer_deinit(void* context) {
     radiosPowerDown();
     clearButtonHandlers();
     spectrum_app_manager = nullptr;
-    if (display_ok) {
-        display.clearDisplay();
-        display.display();
-    }
+    display.clearDisplay();
+    display.display();
 }
 
 bool app_spectrum_analyzer_event(void* context, uint32_t event) {

@@ -77,10 +77,6 @@ static bool deauth_is_pmf(wifi_auth_mode_t mode) {
 }
 
 static void deauth_draw_list(void) {
-    if (!display_ok) {
-        return;
-    }
-
     display.clearDisplay();
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
@@ -131,7 +127,7 @@ static void deauth_draw_list(void) {
 }
 
 static void deauth_draw_confirm(void) {
-    if (!display_ok || deauth_selected >= deauth_ap_count) {
+    if (deauth_selected >= deauth_ap_count) {
         return;
     }
 
@@ -156,7 +152,7 @@ static void deauth_draw_confirm(void) {
 }
 
 static void deauth_draw_attack(void) {
-    if (!display_ok || deauth_selected >= deauth_ap_count) {
+    if (deauth_selected >= deauth_ap_count) {
         return;
     }
 
@@ -181,10 +177,6 @@ static void deauth_draw_attack(void) {
 }
 
 static void deauth_draw_blocked(void) {
-    if (!display_ok) {
-        return;
-    }
-
     display.clearDisplay();
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
@@ -298,14 +290,12 @@ static void deauth_scan_start(void) {
     deauth_ap_count = 0;
     deauth_selected = 0;
 
-    if (display_ok) {
-        display.clearDisplay();
-        display.setTextSize(1);
-        display.setTextColor(SSD1306_WHITE);
-        display.setCursor(12, 26);
-        display.println("Scanning APs...");
-        display.display();
-    }
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(12, 26);
+    display.println("Scanning APs...");
+    display.display();
 
     WiFi.mode(WIFI_STA);
     WiFi.disconnect(false, false);
@@ -597,10 +587,8 @@ void app_deauther_deinit(void* context) {
     deauth_armed = false;
     deauth_scanning = false;
     deauth_tx_blocked = false;
-    if (display_ok) {
-        display.clearDisplay();
-        display.display();
-    }
+    display.clearDisplay();
+    display.display();
 }
 
 bool app_deauther_event(void* context, uint32_t event) {

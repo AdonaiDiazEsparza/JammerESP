@@ -55,14 +55,14 @@ static void main_menu_callback(void* context, uint32_t index) {
 
 static void main_menu_callback_back(void* context) {
     app_context_t* app_context = (app_context_t*)context;
-    app_context->app_manager->go_to_app(app_start_app_id);
+    app_context->app_manager->go_to_app(app_boot_anim_id);
 }
 
 void app_main_menu_init(void* context) {
     app_context_t* app_context = (app_context_t*)context;
-    radiosPowerDown();
     app_context->menus->setButtons(&btn_up, &btn_down, &btn_left, &btn_right);
     app_context->menus->setItems(main_menu_items, main_menu_count, main_menu_callback, main_menu_callback_back, context);
+    app_context->menus->showMenu();
 }
 
 void app_main_menu_run(void* context) {

@@ -23,9 +23,6 @@ static const char* pa_label(uint8_t p) {
 }
 
 static void draw_settings_screen(void) {
-    if (!display_ok) {
-        return;
-    }
 
     display.clearDisplay();
     display.setTextSize(1);
@@ -132,10 +129,8 @@ void app_settings_deinit(void* context) {
     (void)context;
     clearButtonHandlers();
     settings_app_manager = nullptr;
-    if (display_ok) {
-        display.clearDisplay();
-        display.display();
-    }
+    display.clearDisplay();
+    display.display();
 }
 
 bool app_settings_event(void* context, uint32_t event) {

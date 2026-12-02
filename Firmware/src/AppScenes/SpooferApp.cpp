@@ -422,10 +422,6 @@ static void spoof_cycle(void) {
 }
 
 static void spoof_draw(void) {
-    if (!display_ok) {
-        return;
-    }
-
     display.clearDisplay();
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
@@ -627,14 +623,12 @@ void app_bluetooth_spoofing_init(void* context) {
 
     radiosPowerDown();
 
-    if (display_ok) {
-        display.clearDisplay();
-        display.setTextSize(1);
-        display.setTextColor(SSD1306_WHITE);
-        display.setCursor(20, 26);
-        display.println("Starting BLE...");
-        display.display();
-    }
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(20, 26);
+    display.println("Starting BLE...");
+    display.display();
 
     if (spoof_adv_sem == nullptr) {
         spoof_adv_sem = xSemaphoreCreateBinary();
@@ -728,8 +722,6 @@ void app_bluetooth_spoofing_deinit(void* context) {
     BLEDevice::setCustomGapHandler(nullptr);
     clearButtonHandlers();
     spoofer_app_manager = nullptr;
-    if (display_ok) {
-        display.clearDisplay();
-        display.display();
-    }
+    display.clearDisplay();
+    display.display();
 }

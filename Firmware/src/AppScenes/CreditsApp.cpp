@@ -15,20 +15,18 @@ void app_credits_init(void* context) {
     clearButtonHandlers();
     btn_left.setReleasedHandler(credits_button_handler);
 
-    if (display_ok) {
-        display.clearDisplay();
-        display.setTextSize(1);
-        display.setTextColor(SSD1306_WHITE);
-        display.setCursor(15, 6);
-        display.println("JammerESP v2.0");
-        display.setCursor(10, 22);
-        display.println("By: Donuts Diaz");
-        display.setCursor(10, 36);
-        display.println("RF Education Lab");
-        display.setCursor(5, 52);
-        display.println("< Press LEFT to back");
-        display.display();
-    }
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(15, 6);
+    display.println("JammerESP v2.0");
+    display.setCursor(10, 22);
+    display.println("By: Donuts Diaz");
+    display.setCursor(10, 36);
+    display.println("RF Education Lab");
+    display.setCursor(5, 52);
+    display.println("< Press LEFT to back");
+    display.display();
 }
 
 void app_credits_run(void* context) {
@@ -40,10 +38,8 @@ void app_credits_deinit(void* context) {
     (void)context;
     clearButtonHandlers();
     credits_app_manager = nullptr;
-    if (display_ok) {
-        display.clearDisplay();
-        display.display();
-    }
+    display.clearDisplay();
+    display.display();
 }
 
 bool app_credits_event(void* context, uint32_t event) {

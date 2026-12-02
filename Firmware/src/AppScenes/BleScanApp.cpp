@@ -17,10 +17,6 @@ static uint8_t ble_selected = 0;
 static bool ble_rescan_requested = false;
 
 static void draw_ble_scan_screen(void) {
-    if (!display_ok) {
-        return;
-    }
-
     display.clearDisplay();
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
@@ -56,14 +52,12 @@ static void draw_ble_scan_screen(void) {
 }
 
 static void perform_ble_scan(void) {
-    if (display_ok) {
-        display.clearDisplay();
-        display.setTextSize(1);
-        display.setTextColor(SSD1306_WHITE);
-        display.setCursor(14, 26);
-        display.println("Scanning BLE (3s)");
-        display.display();
-    }
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(14, 26);
+    display.println("Scanning BLE (3s)");
+    display.display();
 
     if (!BLEDevice::getInitialized()) {
         BLEDevice::init("JammerESP");
@@ -149,10 +143,8 @@ void app_ble_scanner_deinit(void* context) {
     (void)context;
     clearButtonHandlers();
     ble_app_manager = nullptr;
-    if (display_ok) {
-        display.clearDisplay();
-        display.display();
-    }
+    display.clearDisplay();
+    display.display();
 }
 
 bool app_ble_scanner_event(void* context, uint32_t event) {

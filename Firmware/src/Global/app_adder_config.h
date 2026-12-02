@@ -1,7 +1,6 @@
 // Lista de apps registradas (patron X-macro, no agregar #pragma once).
 
 ADD_APP(boot_anim)
-ADD_APP(start_app)
 ADD_APP(main_menu)
 ADD_APP(spectrum_analyzer)
 ADD_APP(wifi_scanner)

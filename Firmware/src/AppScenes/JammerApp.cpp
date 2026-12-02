@@ -81,10 +81,6 @@ static const char* jammer_pa_label(uint8_t level) {
 }
 
 static void jammer_draw(void) {
-    if (!display_ok) {
-        return;
-    }
-
     const NrfJamStatus st = nrf_jam_status();
     const bool running = nrf_jam_active();
 
@@ -191,10 +187,8 @@ void app_jammer_attacker_deinit(void* context) {
     radiosPowerDown();
     clearButtonHandlers();
     attacker_app_manager = nullptr;
-    if (display_ok) {
-        display.clearDisplay();
-        display.display();
-    }
+    display.clearDisplay();
+    display.display();
 }
 
 
@@ -210,10 +204,6 @@ static nrf_ping_result_t last_ping_res = {};
 static bool has_ping_res = false;
 
 static void draw_radio_test_screen(void) {
-    if (!display_ok) {
-        return;
-    }
-
     display.clearDisplay();
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
@@ -296,14 +286,12 @@ void app_test_radios_run(void* context) {
 
     if (test_radios_run_loopback) {
         test_radios_run_loopback = false;
-        if (display_ok) {
-            display.clearDisplay();
-            display.setTextSize(1);
-            display.setTextColor(SSD1306_WHITE);
-            display.setCursor(10, 26);
-            display.println("Testing RF + ping...");
-            display.display();
-        }
+        display.clearDisplay();
+        display.setTextSize(1);
+        display.setTextColor(SSD1306_WHITE);
+        display.setCursor(10, 26);
+        display.println("Testing RF + ping...");
+        display.display();
         last_loopback_res = runRfLoopbackTest(20, device_settings.default_channel);
         has_loopback_res = true;
         last_ping_res = runNrfLabPing();
@@ -317,8 +305,6 @@ void app_test_radios_deinit(void* context) {
     radiosPowerDown();
     clearButtonHandlers();
     test_radios_app_manager = nullptr;
-    if (display_ok) {
-        display.clearDisplay();
-        display.display();
-    }
+    display.clearDisplay();
+    display.display();
 }

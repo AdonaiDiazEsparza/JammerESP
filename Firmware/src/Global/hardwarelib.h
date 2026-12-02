@@ -10,8 +10,8 @@
 #include "settings.h"
 
 // I2C OLED pins
-#define SDA_PIN 4
-#define SCL_PIN 5
+#define SDA_PIN 5
+#define SCL_PIN 4
 
 #define SCREEN_ADDRESS 0x3C
 #define SCREEN_WIDTH   128
@@ -48,8 +48,6 @@ extern Button2 btn_right;
 
 extern RF24 radio;
 extern RF24 radio1;
-
-extern bool display_ok;
 
 // Check if the radios are connected
 extern bool radio_hspi_ok;

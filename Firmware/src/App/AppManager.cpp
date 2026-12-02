@@ -48,6 +48,7 @@ void AppManager_t::go_to_app(uint32_t app_number)
     }
 
     this->next_app = app_number;
+    this->run_app = false;
     this->stop_app = true;
 }
 
@@ -81,7 +82,7 @@ void AppManager_t::loop(void)
         }
     }
 
-    if (this->run_app && !this->stop_app) {
+    if (this->run_app) {
         if (this->apps[this->current_app].run != nullptr) {
             this->apps[this->current_app].run(this->context);
         }
@@ -89,7 +90,6 @@ void AppManager_t::loop(void)
 
     if (this->stop_app) {
         this->stop_app = false;
-        this->run_app = false;
         if (this->apps[this->current_app].deinit != nullptr) {
             this->apps[this->current_app].deinit(this->context);
         }

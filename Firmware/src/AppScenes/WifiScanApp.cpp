@@ -30,10 +30,6 @@ static char wifi_auth_char(wifi_auth_mode_t mode) {
 }
 
 static void draw_wifi_scan_screen(void) {
-    if (!display_ok) {
-        return;
-    }
-
     display.clearDisplay();
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
@@ -73,14 +69,12 @@ static void draw_wifi_scan_screen(void) {
 }
 
 static void perform_wifi_scan(void) {
-    if (display_ok) {
-        display.clearDisplay();
-        display.setTextSize(1);
-        display.setTextColor(SSD1306_WHITE);
-        display.setCursor(16, 26);
-        display.println("Scanning WiFi...");
-        display.display();
-    }
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(16, 26);
+    display.println("Scanning WiFi...");
+    display.display();
 
     WiFi.mode(WIFI_STA);
     WiFi.disconnect(false, false);
@@ -156,10 +150,8 @@ void app_wifi_scanner_deinit(void* context) {
     WiFi.scanDelete();
     WiFi.mode(WIFI_OFF);
     wifi_app_manager = nullptr;
-    if (display_ok) {
-        display.clearDisplay();
-        display.display();
-    }
+    display.clearDisplay();
+    display.display();
 }
 
 bool app_wifi_scanner_event(void* context, uint32_t event) {

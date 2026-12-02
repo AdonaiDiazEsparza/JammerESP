@@ -123,7 +123,6 @@ static void cli_deauth(void* context, const char* arg) {
 static void cli_print_status(void* context) {
     app_context_t* app_context = (app_context_t*)context;
     Serial.println("=== JammerESP Diagnostic Status ===");
-    Serial.printf("OLED: %s\n", display_ok ? "OK" : "FAIL");
     Serial.printf("HSPI NRF24: %s\n", radio_hspi_ok ? "OK" : "FAIL");
     Serial.printf("VSPI NRF24: %s\n", radio_vspi_ok ? "OK" : "FAIL");
     Serial.printf("Free Heap: %lu bytes\n", (unsigned long)ESP.getFreeHeap());
