@@ -3,6 +3,15 @@
 #include <esp_wifi.h>
 #include <string.h>
 
+
+// Create an enum for the states of the app
+enum {
+    DEAUTH_SACNNING_AP,
+    DEAUTH_SHOW_AP,
+    DEAUTH_ATTACK_AP
+} deauth_state_t;
+
+
 /*
     Deauther (motor de Minino)
 
@@ -526,6 +535,11 @@ static void deauther_button_handler(Button2& btn) {
     }
 }
 
+
+/**
+* This is the real entry point
+* from here once the app is initialized, it start scanning for APs
+*/
 void app_deauther_init(void* context) {
     app_context_t* app_context = (app_context_t*)context;
     deauther_app_manager = app_context->app_manager;
@@ -537,20 +551,34 @@ void app_deauther_init(void* context) {
     deauth_ap_count = 0;
     deauth_selected = 0;
 
-    radiosPowerDown();
-    clearButtonHandlers();
+    radiosPowerDown(); // Set Radios Power Down, need to see if on the menu is added
+    clearButtonHandlers(); // Clear the button handlers
+
+    // Set the buttons handler
     btn_up.setReleasedHandler(deauther_button_handler);
     btn_down.setReleasedHandler(deauther_button_handler);
     btn_left.setReleasedHandler(deauther_button_handler);
     btn_right.setReleasedHandler(deauther_button_handler);
 
+    // Start scanning
     deauth_scan_start();
 }
+
+
 
 void app_deauther_run(void* context) {
     (void)context;
     pollButtons();
+
+
+
+
+    // AT FIRST THIS PART I WILL CHANGE IT
     deauth_scan_poll();
+
+
+
+
 
     if (!deauth_running) {
         return;
@@ -576,6 +604,8 @@ void app_deauther_run(void* context) {
     }
 }
 
+
+// Deinit the app and return to the main menu
 void app_deauther_deinit(void* context) {
     (void)context;
     deauth_stop();
@@ -591,6 +621,8 @@ void app_deauther_deinit(void* context) {
     display.display();
 }
 
+
+// App event handler
 bool app_deauther_event(void* context, uint32_t event) {
     (void)context;
     (void)event;
