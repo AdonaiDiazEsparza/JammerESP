@@ -27,7 +27,7 @@ void credits_frame_0(void) {
     display.setCursor(20, 6);
     display.println("JammerESP");
     display.setCursor(10, 22);
-    display.println("Version v1.0");
+    display.println("Version v" FW_VERSION);
     display.setCursor(10, 36);
     display.println("RF Education Lab");
 

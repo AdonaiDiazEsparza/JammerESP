@@ -9,6 +9,8 @@
 #include <Button2.h>
 #include "settings.h"
 
+#define FW_VERSION "1.0.0"
+
 // I2C OLED pins
 #define SDA_PIN 4
 #define SCL_PIN 5
