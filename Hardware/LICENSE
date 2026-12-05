@@ -1,0 +1,10 @@
+JammerESP hardware
+Copyright (C) 2026 Donus Diaz
+
+This hardware design (schematics, PCB, footprints, and related KiCad
+sources in Hardware/) is licensed under the CERN Open Hardware Licence
+Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0).
+
+The full license text is in ../LICENSE.hardware.
+You may redistribute and modify this design under that license.
+The design is provided as-is, without warranty, as stated in CERN-OHL-S-2.0.

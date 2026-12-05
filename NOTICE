@@ -1,0 +1,16 @@
+JammerESP
+Copyright (C) 2026 Donus Diaz
+
+This repository covers the JammerESP device as two parts:
+
+- Firmware (Firmware/): GNU General Public License v3.0 or later.
+  See LICENSE.
+- Hardware (Hardware/): CERN Open Hardware Licence Version 2 - Strongly
+  Reciprocal (CERN-OHL-S-2.0). See LICENSE.hardware.
+
+Third-party firmware libraries keep their own licenses:
+RF24, Adafruit GFX, Adafruit SSD1306, Adafruit BusIO, and Button2.
+
+Some firmware modules are ports or follow public work from Minino
+(Electronic Cats) and d3vk0Jammer. Those upstream rights remain with
+their authors.
