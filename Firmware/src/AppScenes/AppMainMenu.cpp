@@ -15,9 +15,13 @@ static const char* main_menu_items[] = {
 
 static const uint16_t main_menu_count = sizeof(main_menu_items) / sizeof(main_menu_items[0]);
 
+uint32_t main_menu_selected_at = 0;
+
 static void main_menu_callback(void* context, uint32_t index) {
     app_context_t* app_context = (app_context_t*)context;
     AppManager_t* app_manager = app_context->app_manager;
+
+    main_menu_selected_at = index;
 
     switch (index) {
         case 0:
@@ -62,6 +66,8 @@ void app_main_menu_init(void* context) {
     app_context_t* app_context = (app_context_t*)context;
     app_context->menus->setButtons(&btn_up, &btn_down, &btn_left, &btn_right);
     app_context->menus->setItems(main_menu_items, main_menu_count, main_menu_callback, main_menu_callback_back, context);
+    
+    app_context->menus->setSelectedItem(main_menu_selected_at);
     app_context->menus->showMenu();
 }
 

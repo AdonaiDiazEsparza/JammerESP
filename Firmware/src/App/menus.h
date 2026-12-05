@@ -28,7 +28,7 @@ class Menus_t {
         void setItems(const char** items, uint16_t total_items, menu_callback_t callback, menu_callback_back_t callback_back, void* context);
         void setContext(void* context);
         void setButtons(Button2* btn_up, Button2* btn_down, Button2* btn_left, Button2* btn_right);
-        void setSelectedItem(uint16_t item);
+        void setSelectedItem(uint32_t item);
         void reset(void);
         void showMenu(void);
         void run(void);

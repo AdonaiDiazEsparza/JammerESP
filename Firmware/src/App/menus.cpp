@@ -73,7 +73,7 @@ void Menus_t::setButtons(Button2* btn_up, Button2* btn_down, Button2* btn_left, 
     if (this->btn_right) this->btn_right->setReleasedHandler(handler);
 }
 
-void Menus_t::setSelectedItem(uint16_t item)
+void Menus_t::setSelectedItem(uint32_t item)
 {
     if (this->total_items == 0 || item >= this->total_items) {
         return;
