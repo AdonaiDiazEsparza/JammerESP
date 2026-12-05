@@ -10,8 +10,8 @@
 #include "settings.h"
 
 // I2C OLED pins
-#define SDA_PIN 5
-#define SCL_PIN 4
+#define SDA_PIN 4
+#define SCL_PIN 5
 
 #define SCREEN_ADDRESS 0x3C
 #define SCREEN_WIDTH   128
