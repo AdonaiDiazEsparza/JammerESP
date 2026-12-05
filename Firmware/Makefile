@@ -1,5 +1,5 @@
 CLI       ?= arduino-cli
-FQBN      ?= esp32:esp32:esp32:UploadSpeed=115200,PartitionScheme=huge_app
+FQBN      ?= esp32:esp32:esp32:UploadSpeed=921600,PartitionScheme=huge_app
 PORT      ?= /dev/ttyUSB0
 BAUD      ?= 115200
 
@@ -14,6 +14,8 @@ LINK_FLAGS ?= -Wl,--allow-multiple-definition
 .PHONY: setup core libs compile upload monitor clean
 
 setup: core libs
+
+all: compile upload
 
 core:
 	$(CLI) core update-index
@@ -33,7 +35,7 @@ compile:
 		--build-path $(BUILD_DIR) \
 		$(SKETCH)
 
-upload: compile
+upload: 
 	$(CLI) upload \
 		--fqbn $(FQBN) \
 		--port $(PORT) \

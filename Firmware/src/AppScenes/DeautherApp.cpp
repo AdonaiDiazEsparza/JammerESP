@@ -4,11 +4,11 @@
 #include <string.h>
 
 
-// Create an enum for the states of the app
+// Create an enum for the states of the app, this will be edited later
 enum {
-    DEAUTH_SACNNING_AP,
+    DEAUTH_SCANNING_AP,
     DEAUTH_SHOW_AP,
-    DEAUTH_ATTACK_AP
+    DEAUTH_ATTACK_AP,
 } deauth_state_t;
 
 
