@@ -59,6 +59,7 @@ static void main_menu_callback(void* context, uint32_t index) {
 
 static void main_menu_callback_back(void* context) {
     app_context_t* app_context = (app_context_t*)context;
+    main_menu_selected_at = 0;
     app_context->app_manager->go_to_app(app_boot_anim_id);
 }
 
